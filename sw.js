@@ -1,5 +1,5 @@
 /* Agent Jiggz service worker: network first, offline copy as backup */
-const C = 'jiggz-v19';
+const C = 'jiggz-v20';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html', 'disclaimer.html', 'icon-192.png', 'logo-full.webp', 'word.webp', 'head.webp', 'price-list.webp']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
